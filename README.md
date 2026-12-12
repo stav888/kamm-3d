@@ -42,6 +42,10 @@ npm install
 npm run dev     # http://localhost:4502
 ```
 
+## Build your own
+
+[PROMPT.md](PROMPT.md) is a step-by-step prompt for building a site like this on any topic with a coding agent.
+
 ## About the content
 
 KAMM is not a real brand, and its skis and specs are made up. The mountain scenery and the ski product photos were generated with GPT Image 2.5 Flare. The 3D skis are made in code.
