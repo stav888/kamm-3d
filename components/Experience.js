@@ -138,13 +138,15 @@ export default function Experience() {
         const test = document.createElement('canvas');
         ok = !!(test.getContext('webgl2') || test.getContext('webgl'));
       } catch (e) { ok = false; }
-      document.documentElement.style.setProperty('--fallback-img', `url(${BASE}/assets/hero-bg.webp)`);
+      document.documentElement.style.setProperty('--fallback-img', `url(${BASE}/assets/world-groomed.webp)`);
       if (!ok) { setWebgl(false); document.documentElement.classList.add('no-webgl'); return; }
       try {
         await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
         const { World } = await import('../lib/world');
         if (!alive) return;
-        world = new World(canvasRef.current, { reduce });
+        world = new World(canvasRef.current, { reduce, base: BASE });
+        await Promise.race([world.ready, new Promise((r) => setTimeout(r, 6000))]);
+        if (!alive) { world.dispose && world.dispose(); return; }
         worldRef.current = world;
         world.setSnow(live.current.snow || 'groomed', true);
         world.setModel(live.current.model || 'firn', true);

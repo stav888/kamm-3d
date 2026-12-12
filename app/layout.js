@@ -1,5 +1,8 @@
 import './globals.css';
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
+const HERO = `${BASE}/assets/world-groomed.webp`;
+
 export const metadata = {
   title: 'KAMM · four skis for every kind of snow',
   description: 'Set the snow and the mountain changes with it. Four skis, seven layers, one length that fits you.',
@@ -12,8 +15,9 @@ export const viewport = { themeColor: '#0B1118', width: 'device-width', initialS
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" style={{ '--fallback-img': `url(${HERO})` }}>
       <head>
+        <link rel="preload" as="image" href={HERO} fetchPriority="high" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
