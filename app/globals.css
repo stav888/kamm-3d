@@ -261,8 +261,10 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 30px; cu
   .bar { gap: 10px; }
   .bar__nav, .rail-dots { display: none; }
   .bar .snow { margin-inline-start: auto; }
-  .bar .snow__opt { padding: 7px 11px; font-size: 0.8rem; }
-  .veil { background: linear-gradient(to bottom, rgba(5, 10, 16, 0.45), transparent 38%), linear-gradient(to top, rgba(5, 10, 16, 0.55), transparent 50%); }
+  .bar .snow__opt { padding: 11px 12px; font-size: 0.8rem; }
+  .veil { background: linear-gradient(to bottom, rgba(5, 10, 16, 0.45), transparent 38%), linear-gradient(to top, rgba(5, 10, 16, 0.72), rgba(5, 10, 16, 0.3) 34%, transparent 56%); }
+  .hero__q, .hero__line { color: rgba(236, 242, 248, 0.9); text-shadow: 0 1px 12px rgba(4, 9, 15, 0.55); }
+  .hero .eyebrow { font-size: 0.68rem; letter-spacing: 0.08em; white-space: nowrap; }
 
   .hero .stick { justify-content: flex-start; }
   .hero__copy { margin-top: 2vh; max-width: none; }
@@ -277,11 +279,20 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 30px; cu
   .collection .stick, .inside .stick, .sizing .stick, .pair .stick { justify-content: flex-end; align-items: stretch; padding-bottom: 14px; }
   .panel { width: 100%; padding: 18px; max-height: 58svh; overflow-y: auto; overscroll-behavior: contain; }
   .tabs { margin-bottom: 14px; }
-  .spec__name { font-size: 2.4rem; margin: 6px 0 8px; }
-  .spec__photo { width: 66px; height: 132px; margin: 0 0 10px 12px; }
-  .spec__blurb { font-size: 0.92rem; margin-bottom: 10px; }
-  .spec__dl { margin-bottom: 12px; }
-  .spec__dl div { padding: 7px 0; font-size: 0.86rem; }
+  /* the ski card has to fit without scrolling, short phones included */
+  .collection .panel { padding: 12px 14px; max-height: calc(100svh - var(--bar) - 40px); }
+  .collection .tabs { margin-bottom: 10px; padding: 3px; }
+  .collection .tab { padding: 0 2px; min-height: 40px; }
+  .collection .tab span { display: none; }
+  .collection .tab.is-best::after { top: 5px; right: 6px; }
+  .spec__no { font-size: 0.68rem; letter-spacing: 0.08em; }
+  .spec__name { font-size: 2.1rem; margin: 4px 0 6px; }
+  .spec .badge { font-size: 0.7rem; padding: 3px 9px; margin: 0 0 7px; }
+  .spec__photo { width: 60px; height: 120px; margin: 0 0 8px 10px; }
+  .spec__blurb { font-size: 0.88rem; line-height: 1.45; margin-bottom: 9px; }
+  .spec__dl { margin-bottom: 10px; }
+  .spec__dl div { padding: 6px 0; font-size: 0.83rem; gap: 10px; }
+  .spec .link { font-size: 0.9rem; }
   .h2 { font-size: 1.9rem; }
   .lede { font-size: 0.92rem; margin-bottom: 10px; }
   .layers li { padding: 5px 8px; }
@@ -290,6 +301,16 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 30px; cu
   .focus { font-size: 0.86rem; }
   .panel--pair { max-height: none; overflow: visible; }
   .panel--sizing .lede { display: none; }
+}
+
+/* very short phone screens: tighten the ski card a step further */
+@media (max-width: 760px) and (max-height: 600px) {
+  .spec__name { font-size: 1.85rem; margin: 3px 0 5px; }
+  .spec__photo { width: 56px; height: 108px; }
+  .spec__blurb { font-size: 0.82rem; line-height: 1.4; margin-bottom: 8px; }
+  .spec__dl { margin-bottom: 8px; }
+  .spec__dl div { padding: 5px 0; font-size: 0.78rem; }
+  .spec .link { font-size: 0.85rem; }
 }
 
 /* --------------------------------------------------- reduced motion -- */
